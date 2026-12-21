@@ -21,23 +21,17 @@ java -jar "$BASE_DIR/publisher.jar" -go-publish \
    -temp      "$PUB_DIR/temp" \
    -templates "$PUB_DIR/templates"
 
-read -n 1 -s -r -p "Press any key to clean current files in docs/$IG_SUFFIX ..."
-echo
+# The publisher writes straight to docs/$IG_SUFFIX/ (see layout-rules in docs/publish-setup.json)
+# and removes outdated files there itself. Confirm the release arrived before touching the root pages.
+RELEASE=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["path"].rstrip("/").rsplit("/", 1)[-1])' \
+   "$BASE_DIR/$SOURCE_DIR/publication-request.json")
 
-# Keep version dirs, package-list.json, and root redirect pages (index.html, history.html, en/index.html, lt/index.html)
-find "docs/$IG_SUFFIX" -type d -name '[0-9]*.[0-9]*.[0-9]*' -prune \
-   -o -type f \( -not -name 'package-list.json' -and -not -name 'index.html' -and -not -name 'history.html' \) -exec rm -f {} \;
-
-read -n 1 -s -r -p "Press any key to copy new files to docs/$IG_SUFFIX ..."
-echo
-
-rsync -a docs/fhir/ "docs/$IG_SUFFIX/"
+if [ ! -d "$PUB_DIR/docs/$IG_SUFFIX/$RELEASE" ]; then
+  echo "Release not found in docs/$IG_SUFFIX/$RELEASE. Check the publisher output above." >&2
+  exit 1
+fi
 
 # Ensure root has index.html, history.html, en/lt redirects, and copies of package.tgz/full-ig.zip from latest
 "$PUB_DIR/_ensure_ig_root.sh" "$IG_SUFFIX"
 
-read -n 1 -s -r -p "Press any key to clean up docs/fhir ..."
-echo
-
-rm -rf docs/fhir
-echo "Done publishing $IG_SUFFIX"
+echo "Done publishing $IG_SUFFIX $RELEASE. Review the changes in docs/ before you commit."

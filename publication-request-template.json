@@ -10,5 +10,8 @@
    "title": "Lithuanian {Title} Implementation Guide",
    "ci-build": "http://build.fhir.org/ig/HL7LT/ig-lt-{ig}",
    "category": "??",
-   "introduction": "??"
+   "introduction": "??",
+   "registry-description": "??",
+   "registry-country": "lt",
+   "registry-authority": "HL7 Lithuania"
 }
