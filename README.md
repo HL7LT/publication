@@ -4,6 +4,8 @@ This repository manages the publication of HL7 Lithuania FHIR Implementation Gui
 
 **Releasing an IG?** Follow the short checklist in [HOWTO.md](HOWTO.md). This README is the detailed reference.
 
+**CI build missing from build.fhir.org?** See [REBUILD.md](REBUILD.md).
+
 ## Availability
 
 The HL7 Lithuanian FHIR IG packages are published on [hl7lt.github.io/publication](https://hl7lt.github.io/publication) using GitHub Pages and available at [https://hl7.lt/fhir](https://hl7.lt/fhir).
@@ -45,6 +47,8 @@ curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publis
 ├── ig-registry/               # IG registry (cloned from FHIR)
 ├── publication/               # This repository
 │   ├── HOWTO.md               # Release checklist
+│   ├── REBUILD.md             # How to rerun the CI builds
+│   ├── _rebuild_ci.sh/.ps1    # Rerun the CI builds on build.fhir.org
 │   ├── _publish.sh            # Generic publish script
 │   ├── _publish_base.sh       # Wrapper for base IG
 │   ├── _publish_vitalsigns.sh # Wrapper for vitalsigns IG
