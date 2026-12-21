@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ensures docs/$IG_SUFFIX/ has root redirect pages and copies from latest version.
-# Called after rsync in _publish.sh. Uses package-list.json to determine latest version.
+# Called by _publish.sh after the publisher finishes. Uses package-list.json to determine latest version.
 set -euo pipefail
 
 if [ $# -lt 1 ]; then

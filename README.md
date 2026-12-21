@@ -2,6 +2,8 @@
 
 This repository manages the publication of HL7 Lithuania FHIR Implementation Guides.
 
+**Releasing an IG?** Follow the short checklist in [HOWTO.md](HOWTO.md). This README is the detailed reference.
+
 ## Availability
 
 The HL7 Lithuanian FHIR IG packages are published on [hl7lt.github.io/publication](https://hl7lt.github.io/publication) using GitHub Pages and available at [https://hl7.lt/fhir](https://hl7.lt/fhir).
@@ -42,6 +44,7 @@ curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publis
 ├── ig-history/                # History templates (cloned from HL7)
 ├── ig-registry/               # IG registry (cloned from FHIR)
 ├── publication/               # This repository
+│   ├── HOWTO.md               # Release checklist
 │   ├── _publish.sh            # Generic publish script
 │   ├── _publish_base.sh       # Wrapper for base IG
 │   ├── _publish_vitalsigns.sh # Wrapper for vitalsigns IG
@@ -109,7 +112,10 @@ Create `publication-request.json` in your IG root directory:
    "title": "Lithuanian {Title} Implementation Guide",
    "ci-build": "http://build.fhir.org/ig/HL7LT/ig-lt-{ig}",
    "category": "Diagnostics",
-   "introduction": "Description of your IG for the registry."
+   "introduction": "Description of your IG for the history page.",
+   "registry-description": "Description of your IG for the FHIR IG registry.",
+   "registry-country": "lt",
+   "registry-authority": "HL7 Lithuania"
 }
 ```
 
@@ -117,6 +123,7 @@ Create `publication-request.json` in your IG root directory:
 - `mode`: `milestone` (publish and make current) | `working` (publish but don't make current) | `technical-correction` (replace existing)
 - `status`: `draft` | `trial-use` | `release` | `normative`
 - `first`: `true` only for the first publication, `false` thereafter
+- `registry-description`, `registry-country`, `registry-authority`: required for the first publication
 - `category`: See [FHIR registry categories](http://fhir.org/guides/registry/)
 
 **Note:** Use the template at `publication/publication-request-template.json` as a starting point.
@@ -163,8 +170,8 @@ The script will:
 1. Run the IG Publisher in `-go-publish` mode
 2. Generate history pages and feeds
 3. Update the registry files
-4. Pause at each step for review
-5. Clean up and organize the output in `docs/{ig}/`
+4. Check that the new version arrived in `docs/{ig}/`
+5. Create the root redirects and `en`/`lt` landing pages (`_ensure_ig_root.sh`)
 
 ### Step 5: Review Locally
 
@@ -253,7 +260,7 @@ git push
 This publication setup has several customizations:
 
 1. **Uses `docs/` instead of `webroot/`** - GitHub Pages requires content in `docs/`
-2. **Custom rsync workflow** - The publisher outputs to `docs/fhir/`, which is then copied to `docs/{ig}/` to preserve version subdirectories
+2. **Custom root pages** - The publisher writes straight to `docs/{ig}/`; `_ensure_ig_root.sh` then replaces the root and `en`/`lt` index pages with redirects to the current version
 3. **GitHub Pages hosting** - No separate web server needed
 4. **Centralized publication scripts** - All IGs use the same generic `_publish.sh` script
 
@@ -278,9 +285,6 @@ This publication setup has several customizations:
 - Ensure the IG directory path is correct in the publish script
 - Check that `sushi-config.yaml` exists in the IG root
 
-### "pause" command not found
-- This was fixed: old scripts used `pause` (Windows), now use `read` (Unix)
-
 ### Jekyll build fails
 - Install missing gems: `bundle install`
 - Check Ruby version: `ruby --version` (need 2.5+)
@@ -295,7 +299,7 @@ This publication setup has several customizations:
 
 ## References
 
-- [Eliot Silver's Publishing Guide](https://www.argentixinfo.com/ig/howtopub/index.html)
+- [Elliot Silver's Publishing Guide](https://www.argentixinfo.com/ig/howtopub/index.html) ([source](https://github.com/ElliotSilver/how-to-publish))
 - [IG Publication Request Documentation](https://confluence.hl7.org/display/FHIR/IG+Publication+Request+Documentation)
 - [FHIR IG Registry](https://fhir.org/guides/registry/)
 - [HL7 IG Publisher](https://github.com/HL7/fhir-ig-publisher)
