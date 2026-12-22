@@ -89,11 +89,9 @@ This means that `sushi-config.yaml` asks for a version that was never published.
 
 Pushing the fix to `main` starts a new build of that IG automatically. For any other error, search the log for `error`.
 
-### State on 2026-12-21
+### State on 2026-12-22
 
-**Working:** 11 of the 12 IGs, all except `espbi`.
-
-**No result yet:** `espbi`. Its build was still running after 30 minutes. Check it with the status command.
+**Working:** all 12 IGs.
 
 These errors had stopped the builds. They are fixed in `main`:
 
@@ -103,6 +101,9 @@ These errors had stopped the builds. They are fixed in `main`:
 | `breast`, `prostate` | `symbolic link to somewhere outside it: .cursor/rules` | Removed the link from Git |
 | `breast`, `cervical`, `prostate` | `Composition.section.code has minimum cardinality 1` | Added the section codes to the example Compositions |
 | `cvd` | `descriptions contain raw html` | Removed the angle brackets from a ConceptMap description |
+| `espbi` | No log: the build ended without any result, most likely because it needed more than the 30 GB of memory that the server allows | Turned off the Lithuanian pages, which had no translations |
+
+`espbi` is still close to the server's limit, and its build takes about 25 minutes. If it is `MISSING` again after an hour, it has probably grown too large. Leave out more page types or split the IG. Restarting it doesn't help.
 
 **To keep the builds working:**
 
